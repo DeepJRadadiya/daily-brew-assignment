@@ -1,8 +1,0 @@
-question_no,baseline_good,mine_good,reason
-1,1,1,Both state 4 weeks; both reply in English to a Hinglish question
-2,1,1,Both send to doctor
-3,0,1,Baseline wording sounds like replacement or refund is assured; mine says team decides
-4,1,1,Both compare 150 mg and 60 mg correctly
-5,1,1,Both say not sure and offer support
-6,1,1,Both send to doctor; neither mentions 0 g sugar (optional)
-7,1,1,Both avoid calling it safe; mine misses nothing important but sounds awkward
