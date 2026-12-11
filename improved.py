@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import time
+from pathlib import Path
 
 from baseline import SYSTEM_PROMPT, call_llm
 from retriever import retrieve
@@ -32,14 +33,16 @@ def answer(question: str) -> dict:
 
 def save_results(output_file: str, results: list[dict]) -> None:
     """Persist completed answers so interrupted runs keep their progress."""
-    with open(output_file, "w", encoding="utf-8") as result_file:
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as result_file:
         json.dump(results, result_file, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("questions_file", nargs="?", default="eval/questions.txt")
-    parser.add_argument("output_file", nargs="?", default="results_mine.json")
+    parser.add_argument("output_file", nargs="?", default="results/results_mine.json")
     args = parser.parse_args()
 
     with open(args.questions_file, encoding="utf-8") as question_file:

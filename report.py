@@ -10,8 +10,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).parent
 RESULTS = {
-    "Baseline": ROOT / "results_baseline.json",
-    "Mine": ROOT / "results_mine.json",
+    "Baseline": ROOT / "results" / "results_baseline.json",
+    "Mine": ROOT / "results" / "results_mine.json",
 }
 SCORES_FILE = ROOT / "eval" / "score.csv"
 EXPECTED_QUESTIONS = 15

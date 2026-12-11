@@ -8,7 +8,7 @@
 
 ## 2. Invalid verification command 
 - Problem: a Python one-liner had a syntax error.
-- Caught by: me, which replaced it.
+- Caught by: Copilot.
 
 ## Open findings in baseline answers
 - Delivery answer leaves out the 1–2 day shipping time.
@@ -23,6 +23,9 @@
   Before: kb-003, 017, 007, 018. After: kb-003, 004, 017, 016.
   6 tests pass. Limit: new complaint wording may still be missed.
 
+## Retrieval missed reworded questions
+- Retrieval missed reworded allergy, recipe and parcel questions (found in
+  Claude's review, fixed with synonyms and tests); the rerun hit a 503.
 
 ## Run failed halfway (503 from Gemini)
 - Problem: call 7 failed and 6 finished answers were lost, because

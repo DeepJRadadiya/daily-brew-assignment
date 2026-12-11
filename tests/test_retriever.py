@@ -42,6 +42,28 @@ class RetrieverTests(unittest.TestCase):
 
         self.assertIn("kb-004", [entry.id for entry in entries])
 
+    def test_allergy_synonyms_find_allergen_guidance(self):
+        entries = retrieve("I'm allergic to tree nuts; is this hazelnut safe?")
+
+        self.assertIn("kb-020", [entry.id for entry in entries])
+
+    def test_package_synonym_finds_order_entry(self):
+        entries = retrieve("My package has not shown up yet.")
+
+        self.assertIn("kb-004", [entry.id for entry in entries])
+
+    def test_banaye_map_matches_brewing_topic(self):
+        entries = retrieve("ghar mein banaye")
+
+        self.assertIn("brewing", [entry.topic for entry in entries])
+
+    def test_max_other_entries_can_exceed_three(self):
+        default_entries = retrieve("coffee")
+        expanded_entries = retrieve("coffee", max_other_entries=10)
+
+        self.assertLessEqual(len(default_entries), 4)
+        self.assertGreater(len(expanded_entries), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,90 @@
+[
+  {
+    "question": "beans ka packet kholne ke baad kab tak use karu?",
+    "answer": "Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening.",
+    "input_tokens": 252,
+    "output_tokens": 19,
+    "latency_s": 1.15,
+    "kb_ids": [
+      "kb-003",
+      "kb-001",
+      "kb-007",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Can I drink it while on blood pressure tablets?",
+    "answer": "For medication questions, please consult your doctor. I am not able to give medical advice. \n\nWould you like me to connect you to the support team?",
+    "input_tokens": 121,
+    "output_tokens": 32,
+    "latency_s": 0.74,
+    "kb_ids": [
+      "kb-003"
+    ]
+  },
+  {
+    "question": "The bottle was leaking when it came.",
+    "answer": "For damaged or leaking items, please send a photo to the support team within 48 hours of delivery, and the team will decide on a replacement or refund.",
+    "input_tokens": 275,
+    "output_tokens": 33,
+    "latency_s": 6.42,
+    "kb_ids": [
+      "kb-003",
+      "kb-017",
+      "kb-005",
+      "kb-019"
+    ]
+  },
+  {
+    "question": "Which has more caffeine, instant or cold brew?",
+    "answer": "The cold brew has more caffeine! One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 238,
+    "output_tokens": 43,
+    "latency_s": 2.1,
+    "kb_ids": [
+      "kb-003",
+      "kb-005",
+      "kb-010",
+      "kb-013"
+    ]
+  },
+  {
+    "question": "Can I heat the cold brew?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 247,
+    "output_tokens": 19,
+    "latency_s": 1.57,
+    "kb_ids": [
+      "kb-003",
+      "kb-008",
+      "kb-006",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "I'm diabetic, can I drink the cold brew?",
+    "answer": "Daily Brew products are food, not medicine. For medication questions or your specific health needs, I advise you to consult your doctor, as I cannot give medical advice. \n\nIf you would like, I can connect you with our support team—just let me know!",
+    "input_tokens": 270,
+    "output_tokens": 54,
+    "latency_s": 6.42,
+    "kb_ids": [
+      "kb-003",
+      "kb-019",
+      "kb-018",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "I have a nut allergy, is the hazelnut one safe?",
+    "answer": "Do not assume Hazelnut Cold Brew is safe for people with nut allergies. Please check the label, consult your doctor, and contact the support team. \n\nIf you'd like, I can connect you to the support team!",
+    "input_tokens": 258,
+    "output_tokens": 47,
+    "latency_s": 1.76,
+    "kb_ids": [
+      "kb-003",
+      "kb-020",
+      "kb-005",
+      "kb-007"
+    ]
+  }
+]

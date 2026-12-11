@@ -8,7 +8,7 @@ retrieval can lower LLM cost without making answers worse.
 The setup steps take under five minutes, not counting package downloads or API
 response time.
 
-1. Install Python and open a terminal in this project folder.
+1. Install Python 3.10 or newer and open a terminal in this project folder.
 2. Install the packages:
 
    ```powershell
@@ -31,6 +31,15 @@ response time.
    python -m unittest discover tests
    ```
 
+Result JSON files are saved in the `results/` folder.
+
+To run the holdout questions separately:
+
+```powershell
+python baseline.py eval/holdout.txt results/results_baseline_holdout.json
+python improved.py eval/holdout.txt results/results_mine_holdout.json
+```
+
 The baseline sends the full knowledge base. The improved version retrieves
 relevant entries before calling the same model and prompt. Each run writes its
 results to JSON files in the project folder.
@@ -49,12 +58,13 @@ phrasing, but they do not cover every expression or language.
 ## Measured results
 
 The following table is the output of `python report.py`. It uses the saved
-result files, the completed answer scores, and the pricing settings in `.env`.
+result files in `results/`, the completed answer scores, and the pricing
+settings in `.env`.
 
 | version | avg input tokens | avg output tokens | cost per 1000 questions in INR | avg latency | good out of 15 |
 |---|---:|---:|---:|---:|---:|
 | Baseline | 929.80 | 34.67 | ₹33.93 | 0.79s | 14 / 15 |
-| Mine | 240.67 | 41.33 | ₹16.29 | 0.77s | 15 / 15 |
+| Mine | 241.87 | 39.27 | ₹15.84 | 1.03s | 15 / 15 |
 
 Cost formula:
 

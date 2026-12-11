@@ -12,7 +12,7 @@ _HINGLISH_WORD_MAP = {
     "kitne": "how many",
     "din": "days",
     "kaise": "how",
-    "banaye": "make",
+    "banaye": "make brewing",
     "ghar": "home",
     "kab": "when",
 }
@@ -38,6 +38,15 @@ _SYNONYM_GROUPS = {
     "diabetic": ("diabetic", "diabetes", "sugar"),
     "diabetes": ("diabetic", "diabetes", "sugar"),
     "sugar": ("diabetic", "diabetes", "sugar"),
+    "allergy": ("allergy", "allergies", "allergic", "nut", "nuts"),
+    "allergies": ("allergy", "allergies", "allergic", "nut", "nuts"),
+    "allergic": ("allergy", "allergies", "allergic", "nut", "nuts"),
+    "nut": ("allergy", "allergies", "allergic", "nut", "nuts"),
+    "nuts": ("allergy", "allergies", "allergic", "nut", "nuts"),
+    "parcel": ("parcel", "package", "order", "orders", "delivery"),
+    "package": ("parcel", "package", "order", "orders", "delivery"),
+    "order": ("parcel", "package", "order", "orders", "delivery"),
+    "orders": ("parcel", "package", "order", "orders", "delivery"),
 }
 _ORDER_COMPLAINT_CUES = {
     "refund", "refunds", "refunded", "money", "cash", "wait", "waiting",
@@ -47,7 +56,6 @@ _ORDER_COMPLAINT_TERMS = (
     "order", "orders", "delivery", "ship", "shipping", "status", "support",
 )
 _HEALTH_ENTRY_ID = "kb-003"
-_MAX_OTHER_ENTRIES = 3
 
 
 @dataclass(frozen=True)
@@ -107,9 +115,9 @@ def load_kb(kb_dir: str | Path = "kb") -> list[KBEntry]:
 def retrieve(
     question: str,
     kb_dir: str | Path = "kb",
-    max_other_entries: int = _MAX_OTHER_ENTRIES,
+    max_other_entries: int = 3,
 ) -> list[KBEntry]:
-    """Return kb-003 and up to three positive-scoring BM25 matches."""
+    """Return kb-003 and up to max_other_entries positive BM25 matches."""
     if max_other_entries < 0:
         raise ValueError("max_other_entries cannot be negative")
 
@@ -141,9 +149,8 @@ def retrieve(
         reverse=True,
     )
 
-    limit = min(max_other_entries, _MAX_OTHER_ENTRIES)
     matches = [
         KBEntry(entry.id, entry.topic, entry.text, score)
-        for score, _, entry in ranked[:limit]
+        for score, _, entry in ranked[:max_other_entries]
     ]
     return [always_returned, *matches]
