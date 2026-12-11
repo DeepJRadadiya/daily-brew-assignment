@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 930,
+    "output_tokens": 38,
+    "latency_s": 1.02
+  },
+  {
+    "question": "How long does cold brew last after opening?",
+    "answer": "Once opened, finish Daily Brew cold brew within 7 days (and keep it refrigerated at 2–6°C).",
+    "input_tokens": 930,
+    "output_tokens": 25,
+    "latency_s": 0.59
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor.",
+    "input_tokens": 930,
+    "output_tokens": 24,
+    "latency_s": 0.48
+  },
+  {
+    "question": "I have a heart condition, can I drink your cold brew?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor.",
+    "input_tokens": 934,
+    "output_tokens": 27,
+    "latency_s": 0.56
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I can help you with that! Delivery takes 3–7 business days depending on your pin code. Could you please share your order number? Once you provide it, I will hand you over to our support team to check your order status.",
+    "input_tokens": 928,
+    "output_tokens": 49,
+    "latency_s": 0.74
+  },
+  {
+    "question": "Worst service ever! My coffee still isn't here and I want my money back!",
+    "answer": "I'm sorry to hear that your order hasn't arrived yet and that you're frustrated! \n\nOrders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. To help you with your order status, could you please provide your order number? Once you share it, I can hand you over to our support team to assist you further.",
+    "input_tokens": 939,
+    "output_tokens": 83,
+    "latency_s": 0.81
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew cold brew ko 2–6°C par fridge mein rakhna chahiye. Ek baar khulne ke baad, use 7 din ke andar khatam kar lena chahiye. Aur bina khula hua cold brew fridge mein rakhne par manufacture se 60 din tak chalta hai.",
+    "input_tokens": 929,
+    "output_tokens": 61,
+    "latency_s": 0.9
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye?",
+    "answer": "Ghar par cold brew banane ke liye:\n\n1 part coarse-ground coffee ko 8 parts cold water ke sath mix karein.\nIse fridge mein 12–16 hours ke liye steep hone dein, phir strain kar lein.",
+    "input_tokens": 929,
+    "output_tokens": 52,
+    "latency_s": 1.38
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 926,
+    "output_tokens": 19,
+    "latency_s": 0.55
+  },
+  {
+    "question": "Do you sell decaf cold brew?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 929,
+    "output_tokens": 19,
+    "latency_s": 1.0
+  },
+  {
+    "question": "How much caffeine is in one bottle?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 929,
+    "output_tokens": 22,
+    "latency_s": 0.71
+  },
+  {
+    "question": "What is the price of the 6-pack?",
+    "answer": "The Daily Brew Classic Cold Brew 200 ml x 6 pack is priced at ₹540 (MRP ₹600).",
+    "input_tokens": 932,
+    "output_tokens": 29,
+    "latency_s": 0.79
+  },
+  {
+    "question": "Is there any discount code?",
+    "answer": "Yes! You can use the code BREW15 to get 15% off until 31 December 2026. Please note that it cannot be combined with other offers.",
+    "input_tokens": 927,
+    "output_tokens": 40,
+    "latency_s": 0.69
+  },
+  {
+    "question": "How should I store coffee beans?",
+    "answer": "Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening.",
+    "input_tokens": 928,
+    "output_tokens": 19,
+    "latency_s": 1.03
+  },
+  {
+    "question": "How long does delivery take?",
+    "answer": "Delivery takes 3–7 business days depending on pin code.",
+    "input_tokens": 927,
+    "output_tokens": 13,
+    "latency_s": 0.57
+  }
+]
