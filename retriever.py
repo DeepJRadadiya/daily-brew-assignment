@@ -16,6 +16,36 @@ _HINGLISH_WORD_MAP = {
     "ghar": "home",
     "kab": "when",
 }
+_STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been", "being", "but",
+    "by", "can", "could", "did", "do", "does", "for", "from", "had", "has",
+    "have", "he", "her", "here", "hers", "him", "his", "how", "i", "if",
+    "in", "into", "is", "it", "its", "may", "me", "might", "more", "much",
+    "must", "my", "of", "on", "or", "our", "ours", "please", "she", "should",
+    "some", "than", "that", "the", "their", "theirs", "them", "then", "there",
+    "these", "they", "this", "those", "to", "us", "was", "we", "were", "what",
+    "when", "where", "which", "who", "why", "will", "with", "would", "you",
+    "your", "yours", "ka", "ke", "ki", "ko", "se", "me", "mein", "par", "pe",
+    "hai", "hain", "ho", "kya", "aur", "bhi", "ye", "yeh", "woh", "kar",
+    "karo", "karu", "kare", "karein", "tak",
+}
+_SYNONYM_GROUPS = {
+    "refund": ("refund", "money"),
+    "money": ("money", "refund"),
+    "arrived": ("arrived", "arrival", "delivery"),
+    "arrival": ("arrived", "arrival", "delivery"),
+    "delivery": ("arrived", "arrival", "delivery"),
+    "diabetic": ("diabetic", "diabetes", "sugar"),
+    "diabetes": ("diabetic", "diabetes", "sugar"),
+    "sugar": ("diabetic", "diabetes", "sugar"),
+}
+_ORDER_COMPLAINT_CUES = {
+    "refund", "refunds", "refunded", "money", "cash", "wait", "waiting",
+    "waited", "late", "lateness", "delay", "delayed", "overdue", "missing",
+}
+_ORDER_COMPLAINT_TERMS = (
+    "order", "orders", "delivery", "ship", "shipping", "status", "support",
+)
 _HEALTH_ENTRY_ID = "kb-003"
 _MAX_OTHER_ENTRIES = 3
 
@@ -34,7 +64,22 @@ def _tokenize(text: str) -> list[str]:
     tokens = []
     for token in _TOKEN_PATTERN.findall(text.casefold()):
         mapped = _HINGLISH_WORD_MAP.get(token, token)
-        tokens.extend(_TOKEN_PATTERN.findall(mapped))
+        for mapped_token in _TOKEN_PATTERN.findall(mapped):
+            if mapped_token in _STOP_WORDS:
+                continue
+            related_tokens = _SYNONYM_GROUPS.get(mapped_token, (mapped_token,))
+            tokens.extend(
+                related_token
+                for related_token in related_tokens
+                if related_token not in _STOP_WORDS
+            )
+    return tokens
+
+
+def _expand_order_complaint_terms(tokens: list[str]) -> list[str]:
+    """Broaden late, missing, or refund complaints to order-related terms."""
+    if _ORDER_COMPLAINT_CUES.intersection(tokens):
+        return [*tokens, *_ORDER_COMPLAINT_TERMS]
     return tokens
 
 
@@ -76,7 +121,7 @@ def retrieve(
         raise ValueError(f"Required knowledge-base entry {_HEALTH_ENTRY_ID} not found")
 
     corpus = [_tokenize(f"{entry.topic} {entry.text}") for entry in entries]
-    query_tokens = _tokenize(question)
+    query_tokens = _expand_order_complaint_terms(_tokenize(question))
     scores = BM25Okapi(corpus).get_scores(query_tokens)
 
     health_index = entries.index(health_entry)
