@@ -17,8 +17,10 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000). These steps take under
 five minutes on a typical machine with Node.js installed and dependencies
-available. `node server/db.js` rebuilds `data/support.db` from both CSV files;
-back up the database first if it contains anything you need to preserve.
+available. The existing CSV files already contain 100,000 orders; no data
+generator or extra sample data is needed. `node server/db.js` rebuilds
+`data/support.db` from those CSV files (it does not append to the CSVs). Back
+up the database first if it contains anything you need to preserve.
 
 Set `PORT` to change the server port. Set `REFERENCE_DATE` to a calendar date
 in `YYYY-MM-DD` form to evaluate late shipments against a fixed date; by
