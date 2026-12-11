@@ -1,9 +1,12 @@
 const express = require('express');
 const Database = require('better-sqlite3');
+const path = require('node:path');
 const { DEFAULT_DATABASE_PATH } = require('./db');
-const { getFlags, getReferenceDate } = require('./flags');
+const { getFlags, getReferenceDate, isLateShippedOrder } = require('./flags');
 const { createSuggestedReply } = require('./replies');
 const { searchOrders } = require('./search');
+
+const CLIENT_BUILD_DIRECTORY = path.join(__dirname, '..', 'client', 'dist');
 
 function createApp(database = new Database(DEFAULT_DATABASE_PATH, {
   fileMustExist: true,
@@ -18,13 +21,19 @@ function createApp(database = new Database(DEFAULT_DATABASE_PATH, {
       return;
     }
 
-    response.json(searchOrders(database, query));
+    const referenceDate = getReferenceDate();
+    response.json(
+      searchOrders(database, query).map((order) => ({
+        ...order,
+        isLate: isLateShippedOrder(order, referenceDate),
+      })),
+    );
   });
 
   app.get('/api/tickets', (request, response) => {
     const referenceDate = getReferenceDate();
     const openTickets = database
-      .prepare('SELECT * FROM tickets WHERE status = ? ORDER BY created_at DESC, ticket_id DESC')
+      .prepare('SELECT * FROM tickets WHERE status = ? ORDER BY created_at, ticket_id')
       .all('open');
     const ordersByPhone = database.prepare(
       `SELECT * FROM orders
@@ -53,6 +62,20 @@ function createApp(database = new Database(DEFAULT_DATABASE_PATH, {
         };
       }),
     );
+  });
+
+  app.use(express.static(CLIENT_BUILD_DIRECTORY));
+  app.use((request, response, next) => {
+    if (request.method !== 'GET' || request.path.startsWith('/api/')) {
+      next();
+      return;
+    }
+
+    response.sendFile(path.join(CLIENT_BUILD_DIRECTORY, 'index.html'), (error) => {
+      if (error) {
+        next(error);
+      }
+    });
   });
 
   return app;

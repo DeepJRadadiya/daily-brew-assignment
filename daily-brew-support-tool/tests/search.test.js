@@ -5,11 +5,10 @@ const path = require('node:path');
 const { after, before, test } = require('node:test');
 const { once } = require('node:events');
 const Database = require('better-sqlite3');
-const { rebuildDatabase } = require('../server/db');
 const { createApp } = require('../server');
 const { searchOrders } = require('../server/search');
+const { createFixtureDatabase } = require('./fixture-db');
 
-const projectDataDirectory = path.join(__dirname, '..', 'data');
 const expectedAshaOrders = ['DB10233', 'DB10231'];
 
 let temporaryDirectory;
@@ -19,13 +18,7 @@ let baseUrl;
 
 before(async () => {
   temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-brew-search-'));
-  const databasePath = path.join(temporaryDirectory, 'test.db');
-  rebuildDatabase({
-    databasePath,
-    ordersPath: path.join(projectDataDirectory, 'orders.csv'),
-    ticketsPath: path.join(projectDataDirectory, 'tickets.csv'),
-  });
-
+  const databasePath = createFixtureDatabase(temporaryDirectory);
   database = new Database(databasePath, { readonly: true });
   server = createApp(database).listen(0);
   await once(server, 'listening');
@@ -98,6 +91,7 @@ test('GET /api/search responds with matching orders', async () => {
     orders.map((order) => order.order_id),
     expectedAshaOrders,
   );
+  assert.equal(orders[1].isLate, true);
 
   const emptyResponse = await fetch(`${baseUrl}/api/search?q=`);
   assert.equal(emptyResponse.status, 200);

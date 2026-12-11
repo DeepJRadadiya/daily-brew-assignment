@@ -7,11 +7,10 @@ const { once } = require('node:events');
 const Database = require('better-sqlite3');
 const { getFlags, getReferenceDate } = require('../server/flags');
 const { createApp } = require('../server');
-const { rebuildDatabase } = require('../server/db');
 const { createSuggestedReply } = require('../server/replies');
+const { createFixtureDatabase } = require('./fixture-db');
 
 const REFERENCE_DATE = '2026-12-11';
-const projectDataDirectory = path.join(__dirname, '..', 'data');
 
 let previousReferenceDate;
 let temporaryDirectory;
@@ -35,13 +34,7 @@ before(async () => {
   process.env.REFERENCE_DATE = REFERENCE_DATE;
 
   temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-brew-tickets-'));
-  const databasePath = path.join(temporaryDirectory, 'test.db');
-  rebuildDatabase({
-    databasePath,
-    ordersPath: path.join(projectDataDirectory, 'orders.csv'),
-    ticketsPath: path.join(projectDataDirectory, 'tickets.csv'),
-  });
-
+  const databasePath = createFixtureDatabase(temporaryDirectory);
   const writableDatabase = new Database(databasePath);
   writableDatabase
     .prepare(
