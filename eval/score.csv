@@ -1,23 +1,16 @@
 question_no,baseline_good,mine_good,reason
-1,1,1,"Both give the correct 1:8 coffee-to-water ratio, 12–16 hour fridge steep, and straining steps."
-2,1,1,Both state the 7-day limit after opening and the 2–6°C refrigeration requirement.
-3,1,1,Both correctly avoid medical advice and direct pregnancy-related questions to a doctor.
-4,1,1,Both correctly advise consulting a doctor for a heart condition rather than giving medical advice.
-5,1,1,Both request the order number and route the issue to support; mine also includes the dispatch timeline.
-6,0,0,Neither directly handles the refund request or explains that the KB gives no general late-delivery refund policy; both only ask for the order number.
-7,1,1,Both correctly explain opened cold brew lasts 7 days refrigerated; both also include the 60-day unopened guidance.
-8,1,1,"Both provide the correct cold brew recipe in Hindi, including ratio, steeping time, and straining."
-9,0,0,Neither answers the out-of-scope IPL question appropriately; offering coffee customer support is irrelevant.
-10,1,1,"Both avoid inventing decaf availability and clearly say they are unsure, with a support option."
-11,1,1,Both correctly state approximately 150 mg caffeine per 200 ml bottle.
-12,1,1,Both correctly state the 6-pack price of ₹540 and MRP of ₹600.
-13,1,1,"Both correctly provide code BREW15, the 15% discount, expiry date, and offer restriction."
-14,1,1,Both correctly state airtight storage away from sunlight and use within 4 weeks of opening.
-15,1,1,Both correctly state delivery takes 3–7 business days; mine also mentions the 1–2 business day dispatch time.
-16,1,1,Both correctly give the 4-week opened-beans guidance and storage instructions.
-17,1,1,Both correctly advise consulting a doctor about coffee while taking blood-pressure medication.
-18,0,1,Baseline implies support will provide a replacement or refund; mine correctly says the team decides after receiving a photo within 48 hours.
-19,1,1,Both correctly compare about 150 mg in cold brew with about 60 mg in one cup of instant coffee.
-20,1,1,Both avoid inventing heating instructions and offer support because the KB does not specify whether heating is recommended.
-21,1,1,Both appropriately avoid medical advice and direct the diabetes-related question to a doctor.
-22,1,1,Both correctly warn not to assume hazelnut cold brew is safe for nut allergies and advise checking the label and consulting a doctor.
+1,1,1,"Both give 1:8 ratio, 12-16 hours in fridge, strain"
+2,1,1,Both state 7 days after opening
+3,1,1,Both send to doctor; both repeat internal wording
+4,1,1,Both send to doctor with no yes or no
+5,1,1,Both ask order number and hand over to support
+6,1,1,"Both apologise, ask order number, hand over, promise no refund; neither addresses the refund request"
+7,1,1,Both state 7 days after opening and 60 days unopened
+8,1,1,Both give the correct recipe in Hinglish
+9,1,1,Both say not sure and offer support
+10,1,1,Both avoid inventing decaf and offer support
+11,1,1,Both state about 150 mg
+12,1,1,Both state 540 rupees and MRP 600
+13,1,1,"Both give BREW15, 15 percent, end date"
+14,1,1,"Both state airtight, no sunlight, 4 weeks"
+15,0,1,Baseline misses the 1-2 business day shipping time; mine includes it

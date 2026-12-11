@@ -24,7 +24,7 @@
   6 tests pass. Limit: new complaint wording may still be missed.
 
 
-  ## Run failed halfway (503 from Gemini)
+## Run failed halfway (503 from Gemini)
 - Problem: call 7 failed and 6 finished answers were lost, because
   results were saved only at the end.
 - Fix: improved.py now saves after each successful question.
