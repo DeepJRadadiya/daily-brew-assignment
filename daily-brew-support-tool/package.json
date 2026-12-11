@@ -1,0 +1,12 @@
+{
+  "name": "daily-brew-support-tool",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node server/generate.js && node server/db.js && npm --prefix client run build",
+    "start": "node server/index.js",
+    "test": "node --test"
+  }
+}
