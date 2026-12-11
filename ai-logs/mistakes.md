@@ -13,3 +13,18 @@
 ## Open findings in baseline answers
 - Delivery answer leaves out the 1–2 day shipping time.
 - Leaking bottle answer can sound like a refund promise.
+
+## Retrieval missed the order entry
+- Problem: the angry "money back" question did not retrieve kb-004.
+- First fix: filler-word filter and synonyms. Tests passed, but kb-004
+  was still missing.
+- Caught by: reading the before/after ids.
+- Second fix: complaint words now also search order and delivery terms.
+  Before: kb-003, 017, 007, 018. After: kb-003, 004, 017, 016.
+  6 tests pass. Limit: new complaint wording may still be missed.
+
+
+## Run failed halfway (503 from Gemini)
+- Problem: call 7 failed and 6 finished answers were lost, because
+  results were saved only at the end.
+- Fix: improved.py now saves after each successful question.
