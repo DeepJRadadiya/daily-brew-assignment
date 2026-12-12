@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 # ==================================================
 
 TOTAL_ORDERS = 100000
-TOTAL_CUSTOMERS = 1500
+TOTAL_CUSTOMERS = 25000
 
 START_ORDER_ID = 10231
 START_AWB_ID = 883201
@@ -24,6 +24,9 @@ OUTPUT_FILE = Path(__file__).with_name("dataxl.csv")
 # Order creation date range
 START_DATE = datetime(2026, 10, 1, 8, 0, 0)
 END_DATE = datetime(2026, 12, 5, 21, 59, 59)
+REFERENCE_DATE = datetime(2026, 12, 12)
+LATE_SHIPMENT_DAYS = 7
+LATE_SHIPMENT_RATIO = 0.05
 
 # ==================================================
 # CUSTOMER DATA
@@ -107,11 +110,31 @@ def parse_date(date_string):
     )
 
 
-def random_shipping_date(created_at):
-    return created_at + timedelta(
+def random_shipping_date(created_at, late=False):
+    shipping_date = created_at + timedelta(
         days=random.randint(1, 4),
         hours=random.randint(1, 6)
     )
+
+    latest_late_date = REFERENCE_DATE.date() - timedelta(
+        days=LATE_SHIPMENT_DAYS + 1
+    )
+    if late or shipping_date.date() > latest_late_date:
+        return shipping_date
+
+    earliest_recent_date = REFERENCE_DATE.date() - timedelta(
+        days=LATE_SHIPMENT_DAYS
+    )
+    earliest_recent = datetime.combine(
+        earliest_recent_date,
+        datetime.min.time()
+    )
+    latest_recent = datetime.combine(
+        REFERENCE_DATE.date(),
+        datetime.max.time()
+    )
+    recent_seconds = int((latest_recent - earliest_recent).total_seconds())
+    return earliest_recent + timedelta(seconds=random.randint(0, recent_seconds))
 
 
 # ==================================================
@@ -130,14 +153,15 @@ def generate_customers():
 
     random.shuffle(name_combinations)
 
-    if TOTAL_CUSTOMERS > len(name_combinations):
-        raise ValueError("Not enough unique name combinations.")
-
     for i in range(TOTAL_CUSTOMERS):
+
+        name = name_combinations[i % len(name_combinations)]
+        if i >= len(name_combinations):
+            name = f"{name} {i + 1:05d}"
 
         customer = {
             "customer_phone": str(9000000000 + i),
-            "customer_name": name_combinations[i],
+            "customer_name": name,
             "pincode": random.choice(PIN_CODES)
         }
 
@@ -176,21 +200,26 @@ def generate_items():
 
 # ==================================================
 # GENERATE CUSTOMER ORDER COUNTS
-# Every customer gets at least one order.
-# Remaining orders are distributed randomly.
+# Every customer gets between one and five orders.
 # ==================================================
 
 def generate_order_counts():
 
     counts = [1] * TOTAL_CUSTOMERS
-
     remaining = TOTAL_ORDERS - TOTAL_CUSTOMERS
+    if remaining < 0 or TOTAL_ORDERS > TOTAL_CUSTOMERS * 5:
+        raise ValueError("Order total must allow 1 to 5 orders per customer.")
 
-    for _ in range(remaining):
-
-        customer_index = random.randrange(TOTAL_CUSTOMERS)
-
+    available_customers = list(range(TOTAL_CUSTOMERS))
+    while remaining:
+        available_index = random.randrange(len(available_customers))
+        customer_index = available_customers[available_index]
         counts[customer_index] += 1
+        remaining -= 1
+
+        if counts[customer_index] == 5:
+            available_customers[available_index] = available_customers[-1]
+            available_customers.pop()
 
     return counts
 
@@ -232,15 +261,9 @@ def generate_customer_dates(order_count):
 # GENERATE SINGLE ORDER
 # ==================================================
 
-def generate_order(order_number, customer, created_at):
+def generate_order(order_number, customer, created_at, status, late_shipment):
 
     order_id = f"DB{START_ORDER_ID + order_number}"
-
-    status = random.choices(
-        ORDER_STATUSES,
-        weights=STATUS_WEIGHTS,
-        k=1
-    )[0]
 
     items, total = generate_items()
 
@@ -258,7 +281,10 @@ def generate_order(order_number, customer, created_at):
 
         awb = f"DBAWB{START_AWB_ID + order_number}"
 
-        shipping_date = random_shipping_date(created_at)
+        shipping_date = random_shipping_date(
+            created_at,
+            late=late_shipment and status == "shipped"
+        )
 
         shipped_at = format_date(shipping_date)
 
@@ -311,6 +337,7 @@ def validate_orders(orders, customers):
 
     # Track dates for every customer.
     customer_dates = defaultdict(list)
+    customer_order_counts = Counter()
 
     # Track AWB numbers.
     awb_numbers = []
@@ -332,6 +359,7 @@ def validate_orders(orders, customers):
         created_at = parse_date(order["created_at"])
 
         customer_dates[phone].append(created_at)
+        customer_order_counts[phone] += 1
 
         # Check order date range.
         assert START_DATE <= created_at <= END_DATE
@@ -382,8 +410,31 @@ def validate_orders(orders, customers):
 
     # Every customer must have at least one order.
     assert len(customer_dates) == TOTAL_CUSTOMERS
+    assert all(1 <= count <= 5 for count in customer_order_counts.values())
+
+    shipped_orders = [
+        order for order in orders if order["status"] == "shipped"
+    ]
+    late_shipped_orders = [
+        order
+        for order in shipped_orders
+        if (
+            REFERENCE_DATE.date() - parse_date(order["shipped_at"]).date()
+        ).days > LATE_SHIPMENT_DAYS
+    ]
+    expected_late_count = round(len(shipped_orders) * LATE_SHIPMENT_RATIO)
+    assert len(late_shipped_orders) == expected_late_count
 
     print("All validation checks passed!")
+    print(
+        f"Orders per customer: {min(customer_order_counts.values())}"
+        f"-{max(customer_order_counts.values())}"
+    )
+    print(
+        f"Shipped orders older than {LATE_SHIPMENT_DAYS} days: "
+        f"{len(late_shipped_orders)}/{len(shipped_orders)} "
+        f"({len(late_shipped_orders) / len(shipped_orders):.2%})"
+    )
 
 
 # ==================================================
@@ -434,7 +485,7 @@ def main():
 
     order_counts = generate_order_counts()
 
-    orders = []
+    order_plans = []
 
     order_number = 0
 
@@ -449,16 +500,48 @@ def main():
         )
 
         for created_at in customer_dates:
-
-            order = generate_order(
-                order_number,
-                customer,
-                created_at
+            status = random.choices(
+                ORDER_STATUSES,
+                weights=STATUS_WEIGHTS,
+                k=1
+            )[0]
+            order_plans.append(
+                (customer, created_at, status)
             )
-
-            orders.append(order)
-
             order_number += 1
+
+    shipped_indices = [
+        index
+        for index, (_, _, status) in enumerate(order_plans)
+        if status == "shipped"
+    ]
+    late_count = round(len(shipped_indices) * LATE_SHIPMENT_RATIO)
+    latest_late_date = REFERENCE_DATE.date() - timedelta(
+        days=LATE_SHIPMENT_DAYS + 1
+    )
+    latest_late_created_at = (
+        datetime.combine(latest_late_date, datetime.max.time())
+        - timedelta(days=4, hours=6)
+    )
+    eligible_late_indices = [
+        index
+        for index in shipped_indices
+        if order_plans[index][1] <= latest_late_created_at
+    ]
+    if len(eligible_late_indices) < late_count:
+        raise ValueError("Not enough old shipped orders to meet the late target.")
+    late_indices = set(random.sample(eligible_late_indices, late_count))
+
+    orders = [
+        generate_order(
+            index,
+            customer,
+            created_at,
+            status,
+            index in late_indices
+        )
+        for index, (customer, created_at, status) in enumerate(order_plans)
+    ]
 
     # Validate before shuffling.
     validate_orders(orders, customers)
