@@ -84,6 +84,13 @@ test('packed reply says the order has not shipped', () => {
   );
 });
 
+test('processing reply says the order is being processed', () => {
+  assert.equal(
+    createSuggestedReply(makeOrder({ status: 'processing' }), [], REFERENCE_DATE),
+    'Your order is being processed. Our team will check its status.',
+  );
+});
+
 test('shipped reply includes courier and AWB', () => {
   assert.equal(
     createSuggestedReply(makeOrder(), [], REFERENCE_DATE),
@@ -103,6 +110,19 @@ test('returned reply says the team will check what happened', () => {
     createSuggestedReply(makeOrder({ status: 'returned' }), [], REFERENCE_DATE),
     'The order shows as returned. Our team will check what happened.',
   );
+});
+
+test('cancelled reply offers a review without promising a refund', () => {
+  const reply = createSuggestedReply(
+    makeOrder({ status: 'cancelled' }),
+    [],
+    REFERENCE_DATE,
+  );
+  assert.equal(
+    reply,
+    'The order shows as cancelled. Our team can review this further.',
+  );
+  assert(!reply.toLowerCase().includes('refund'));
 });
 
 test('ticket without orders gets a safe order lookup reply', () => {

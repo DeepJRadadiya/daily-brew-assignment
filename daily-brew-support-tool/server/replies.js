@@ -6,6 +6,8 @@ function replyForOrder(order) {
   }
 
   switch (order.status) {
+    case 'processing':
+      return 'Your order is being processed. Our team will check its status.';
     case 'packed':
       return 'Your order has not shipped yet.';
     case 'shipped':
@@ -14,6 +16,8 @@ function replyForOrder(order) {
       return 'The order shows as delivered. Could you please confirm you received it?';
     case 'returned':
       return 'The order shows as returned. Our team will check what happened.';
+    case 'cancelled':
+      return 'The order shows as cancelled. Our team can review this further.';
     default:
       return 'I could not confirm the latest order status. Our support team will review it.';
   }

@@ -32,6 +32,13 @@ Run the automated tests with:
 npm test
 ```
 
+To measure the current SQLite database, rebuild it from the CSV files and run:
+
+```powershell
+node server/db.js
+node scripts/benchmark.js
+```
+
 ## Features
 
 - Search by exact customer phone, order ID, or AWB. Phone searches accept
@@ -54,9 +61,8 @@ The API endpoints are `GET /api/search?q=...` and `GET /api/tickets`.
   available. An order is flagged late only when its status is `shipped` and
   the shipped calendar date is more than seven days before `REFERENCE_DATE`;
   exactly seven days is not late.
-- T503 is included as an open ticket. In the current CSV it belongs to a
-  different phone number from T501 and T502, so the sample data does not
-  demonstrate the multiple-open-tickets flag.
+- T503 is an open ticket for Asha, the same customer as T501, so these sample
+  tickets demonstrate the multiple-open-tickets flag.
 - Replies are templates based on local order statuses. They do not provide
   medical advice, promise refunds, or promise delivery dates.
 - The current CSV set contains 100,000 orders and 3 tickets. It is mutable
@@ -64,12 +70,13 @@ The API endpoints are `GET /api/search?q=...` and `GET /api/tickets`.
 
 ## Search benchmark
 
-The following are real local measurements against a temporary SQLite
-rebuild of the current 100,000-order CSV dataset. Each query was warmed up
-for 1,000 iterations, then measured for 5,000 iterations with result rows
-materialized. Values are per-query average, median, and p95 elapsed time in
-milliseconds; they are SQLite query timings, not browser or full HTTP
-request timings.
+The following are real local measurements from a temporary SQLite rebuild of
+the 100,000-order CSV dataset, recorded before restoring the four assignment
+sample orders. Each query was warmed up for 1,000 iterations, then measured
+for 5,000 iterations with result rows materialized. Values are per-query
+average, median, and p95 elapsed time in milliseconds; they are SQLite query
+timings, not browser or full HTTP request timings. Rebuild and run
+`node scripts/benchmark.js` to measure the current CSV data.
 
 | Lookup | Matching customer's orders | Average | Median | p95 |
 | --- | ---: | ---: | ---: | ---: |

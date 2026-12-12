@@ -5,7 +5,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "setup": "node server/generate.js && node server/db.js && npm --prefix client run build",
     "start": "nodemon node server/index.js",
     "test": "node --test"
   },
