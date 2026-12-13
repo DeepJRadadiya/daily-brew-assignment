@@ -1,47 +1,28 @@
-# Project: Brew Buddy (take-home assignment)
+# Daily Brew assignment: repository instructions
 
-## Goal
-Make a coffee support assistant cheaper without making answers worse,
-and prove it with measured numbers. Chosen method: retrieval (BM25).
+This repository holds two separate projects. Read the `AGENTS.md` inside the
+folder you are working in. Rules in one folder do not apply to the other.
 
-## Structure
-baseline.py naive version, sends the whole KB
-improved.py retrieval version
-retriever.py KB loading and BM25 search
-report.py builds the results table
-kb/ one .md file per entry
-eval/ questions.txt, holdout.txt, expected.md, scores.csv
-tests/ unittest tests
-ai-logs/ session logs
+| Folder | Project | Stack |
+|---|---|---|
+| `daily-brew-agent/` | Part B: Brew Buddy, cheaper chatbot with BM25 retrieval | Python, Gemini API |
+| `daily-brew-support-tool/` | Part C: order support tool | Node, Express, SQLite, React |
 
-## Run
-pip install -r requirements.txt
-cp .env.example .env
-python baseline.py
-python improved.py
-python report.py
-python -m unittest discover tests
+## Rules for the whole repository
 
+- Work on the `dev` branch. Merge into `main` only when the work is checked.
+- Never commit `.env`, API keys, `*.db` files or `node_modules`.
+- Never invent measurements, scores, prices or test results. Run the code and
+  show real output.
+- Do only the task you were given. Ask before adding a library.
+- Do not change the assignment's sample data or starter code, except where a
+  task says so.
+- Keep each project's README and `AGENTS.md` in step with the code.
+- Save AI chat exports in the `ai-logs/` folder of the project they belong to,
+  and search them for keys before committing.
 
-## Code rules
-- Python. Small functions, clear names, short docstrings.
-- Keep the flat structure. No frameworks, database or web UI.
-- Build on the starter code. Do not rewrite it.
-- Only one LLM function: call_llm in baseline.py. improved.py imports it.
-- Settings come from .env.
+## Repository files
 
-## Safety rules
-- kb-003 (health) is always sent with every question.
-- Never give medical advice. Never promise refunds or delivery dates.
-
-## Do not
-- Do not invent results, token counts, prices or scores.
-- Do not commit .env or any API key.
-- Do not edit expected answers or questions to make results look better.
-- Do not add a library without asking.
-- Do not do more than the current task.
-
-## Way of working
-1. Say your plan in a few lines before editing.
-2. After editing, run the code and show the real output.
-3. If something fails or you are unsure, say so.
+- `README.md`: overview, results and limits
+- `AI_NOTES.md`: where the AI was wrong, and one decision against its advice
+- `CLAUDE.md`: imports this file

@@ -4,6 +4,7 @@ import glob
 import json
 import time
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
@@ -69,7 +70,9 @@ def answer(question):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("questions_file", nargs="?", default="eval/questions.txt")
-    parser.add_argument("output_file", nargs="?", default="results_baseline.json")
+    parser.add_argument(
+        "output_file", nargs="?", default="results/results_baseline.json"
+    )
     args = parser.parse_args()
 
     with open(args.questions_file, encoding="utf-8") as question_file:
@@ -82,6 +85,8 @@ if __name__ == "__main__":
         if index < len(questions) - 1:
             time.sleep(delay_seconds)
 
-    with open(args.output_file, "w", encoding="utf-8") as output_file:
+    output_path = Path(args.output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as output_file:
         json.dump(results, output_file, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")
