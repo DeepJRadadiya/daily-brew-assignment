@@ -1,42 +1,65 @@
-# Brew Buddy
+# Daily Brew: take-home assignment
 
-Brew Buddy is a repository containing two related but independently run coffee
-support projects. One explores how to reduce LLM costs while preserving answer
-quality; the other helps support staff look up order and ticket information.
+Submission for the Tech Intern take-home. "Daily Brew" is a made-up coffee
+brand.
 
-## Projects
+| Part | Folder | What it is |
+|---|---|---|
+| B (required) | [`daily-brew-agent/`](daily-brew-agent/) | Brew Buddy chatbot: cheaper answers using BM25 retrieval |
+| C | [`daily-brew-support-tool/`](daily-brew-support-tool/) | "Where is my order?" tool for the support team |
 
-### Daily Brew Agent
+- **Video walkthrough (5 min):** [add link]
+- **AI notes:** [`AI_NOTES.md`](AI_NOTES.md)
+- **AI instructions and logs:** `AGENTS.md` / `CLAUDE.md` in each folder and
+  `ai-logs/` in each folder.
+- Each folder has its own README with setup steps. Run Part B and Part C
+  separately; they share nothing.
 
-The Python agent compares a baseline that sends the full knowledge base with
-an improved version that uses BM25 retrieval to select relevant entries
-before calling the same LLM function. It runs evaluations and reports token
-usage, estimated cost, latency, and answer scores. The health-safety entry is
-always included.
+## Part B: results
 
-[Read the agent README](./daily-brew-agent/README.md) for setup, evaluation
-commands, measured results, assumptions, and limitations.
+Same model (Gemini 3.5 Flash-Lite) and same prompt for both versions. Only
+the knowledge-base text sent to the model changes.
 
-### Daily Brew Support Tool
+| Version | Avg input tokens | Avg output tokens | Cost per 1,000 questions | Avg latency | Good answers |
+|---|---:|---:|---:|---:|---:|
+| Baseline (whole KB) | 929.80 | 34.67 | ₹33.93 | 0.79 s | 14 / 15 |
+| Mine (BM25, top 3 + health entry) | 241.87 | 39.27 | ₹15.84 | 1.03 s | 15 / 15 |
 
-The support dashboard uses React, Express, and SQLite. Staff can search order
-history by phone number, order ID, or AWB, review open tickets and order flags,
-and edit or copy suggested replies. The current CSV files already contain
-100,000 orders; the database is rebuilt from those files.
+- Input tokens fell about **74%** and cost fell about **53%**.
+- Output tokens rose about 13%, which reduces the saving.
+- Latency was **not** better. Mine was slower in this run.
+- Holdout (7 questions that were not part of the 15): baseline 6/7, mine 7/7.
+- Cost formula, prices and exchange rate are in the Part B README.
 
-[Read the support-tool README](./daily-brew-support-tool/README.md) for setup,
-API details, benchmark results, data assumptions, and safety limitations.
+### Why retrieval
+It cuts the biggest cost, input tokens, without a second model and keeps the
+required health-safety entry in every request. It is simple enough to explain
+and change quickly.
 
-## How they fit together
+## Part C: summary
 
-These are separate parts of the assignment, not a single integrated
-application. The agent answers questions using its knowledge base, while the
-support tool reads its order and ticket data from CSV files and SQLite.
+Search by phone, order ID or AWB (newest first), an editable suggested reply
+for each open ticket, flags for late shipped orders and customers with more
+than one open ticket. Stack: React, Express, SQLite. The README in that
+folder answers "would search still be fast with 1 lakh orders?" and includes
+a benchmark.
 
-## Before running
+## Known limits
 
-- The agent requires Python 3.10 or newer and a locally configured model API
-  key.
-- The support tool requires Node.js 20 or newer. It has no login or access
-  control; 
-- Each project has its own tests and detailed run instructions in its README.
+- One run per version. Results can change between runs.
+- Answers were scored by Claude and reviewed by me, not by independent people.
+- Retrieval was tuned after I saw the holdout results, so the holdout is not
+  fully independent.
+- Complaint matching uses a word list and can miss other wording.
+- One Hinglish holdout question got an English reply.
+- The angry customer's refund request is not directly addressed in the reply.
+- Extra knowledge-base facts are made up.
+- The support tool has no login. Do not use it with real customer data.
+
+## What I would do with one more week
+
+- Replace the word list with embeddings and measure whether quality improves.
+- Run each question several times and report the spread.
+- Have another person score the answers.
+- Add answers in Hindi and Arabic, and tests for them.
+- Add a "skip the LLM" path for order-status questions.

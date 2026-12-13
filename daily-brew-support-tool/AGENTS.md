@@ -1,41 +1,55 @@
+# Support tool (Part C): instructions
 
-# Brew Buddy — Repository Instructions
+## Goal
+Help the Daily Brew support team answer "Where is my order?" quickly and
+correctly.
 
-## Project Goal
-Build two connected but independently maintained projects:
+## Stack
+Node 20+, Express, better-sqlite3, csv-parse, React with Vite, `node:test`.
+Ask before adding any other library.
 
-1. daily-brew-agent: Python-based coffee support RAG agent.
-2. daily-brew-support-tool: React-based support interface.
+## Structure
+- `data/`: `orders.csv`, `tickets.csv`
+- `server/`: `db.js`, `search.js`, `replies.js`, `flags.js`, `index.js`
+- `client/`: React app
+- `scripts/`: data generator and benchmark
+- `tests/`: server tests
+- `ai-logs/`: AI chat exports and `mistakes.md`
 
-Both projects belong to the Brew Buddy assignment.
+## Run (keep in step with README.md)
+```text
+npm install
+npm --prefix client install
+npm --prefix client run build
+node server/db.js        # rebuild the database from the CSV files
+npm start
+node --test              # run the tests
+```
 
-## Repository Rules
-- Keep Python and React code in their respective folders.
-- Do not mix files between the two projects.
-- Keep ai-logs at the repository root.
-- Do not move or initialize another .git directory.
-- Preserve existing Git history and commits.
-- Do not commit .env files, API keys or secrets.
-- Keep documentation updated when project structure changes.
+## Rules
+- SQL always uses parameters. Never build queries by joining strings.
+- Phone numbers, order ids and AWBs are text, never numbers.
+- Search uses exact matches on indexed columns. For an order id or AWB, find
+  the customer and return all of their orders, newest first.
+- Suggested replies are fixed templates by order status. No LLM calls.
+- Never promise a refund, a replacement or a delivery date in a reply.
+- Late flag: status is `shipped` and shipped more than 7 days before the
+  reference date. Exactly 7 days is not late. Keep the rule in `flags.js` and
+  its tests in step.
+- Second flag: a customer with more than one open ticket.
+- Every status in the data needs a reply template, including processing and
+  cancelled.
+- The reply box is editable, and edits must survive switching tickets.
+- Plain CSS. No login, Redux or UI library.
 
-## Development Rules
-- Understand existing code before modifying it.
-- Build on existing implementations rather than rewriting unnecessarily.
-- Use small, readable and maintainable functions.
-- Do not invent test results, metrics or functionality.
-- Do not add dependencies without asking.
-- Do not modify unrelated files.
-- Do not perform work outside the current task.
+## Data rules
+- The assignment's four sample orders (DB10231 to DB10234) and tickets T501
+  and T502 must stay unchanged in the data. `shipped_at` is a column we added.
+- Generated data must be realistic: most shipped orders are recent, and each
+  customer has a small number of orders.
+- Do not commit the `.db` file. It is rebuilt from the CSV files.
 
-## Safety
-- Never expose API keys or credentials.
-- Do not invent customer information or business policies.
-- Follow the safety requirements of each project.
-
-## Way of Working
-1. Explain the plan before editing.
-2. Identify the files that need changes.
-3. Make only the requested changes.
-4. Run relevant tests and verify the implementation.
-5. Show actual command output.
-6. Clearly report failures, assumptions and incomplete work.
+## Do not
+- Do not commit `.env`, `*.db`, `node_modules` or `client/dist`.
+- Do not invent timings or test results. Run the benchmark and show output.
+- Do only the current task. Show real output after every change.
