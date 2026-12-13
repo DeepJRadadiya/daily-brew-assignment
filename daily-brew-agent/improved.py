@@ -49,7 +49,6 @@ if __name__ == "__main__":
         questions = [question.strip() for question in question_file if question.strip()]
 
     results = []
-    save_results(args.output_file, results)
     delay_seconds = float(os.environ.get("DELAY_SECONDS", "0"))
     for index, question in enumerate(questions):
         results.append(answer(question))
