@@ -8,7 +8,10 @@ brand.
 | B (required) | [`daily-brew-agent/`](daily-brew-agent/) | Brew Buddy chatbot: cheaper answers using BM25 retrieval |
 | C | [`daily-brew-support-tool/`](daily-brew-support-tool/) | "Where is my order?" tool for the support team |
 
-- **Video walkthrough (5 min):** [add link]
+- **Video walkthrough (5 min):** For Part C: https://www.loom.com/share/012db5c8b0334418b21bacf10e927311
+- **Video walkthrough (5 min):** For Part B: https://www.loom.com/share/2acd162cdfc7450b8f3710bb2abadf12
+
+
 - **AI notes:** [`AI_NOTES.md`](AI_NOTES.md)
 - **AI instructions and logs:** `AGENTS.md` / `CLAUDE.md` in each folder and
   `ai-logs/` in each folder.
